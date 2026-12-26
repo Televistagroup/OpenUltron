@@ -77,7 +77,8 @@ _HALLUCINATION = re.compile(
     r"^\W*(thank you|thanks for watching|you|bye|\.+|okay)\W*$", re.I
 )
 _STOP = re.compile(
-    r"^\W*(stop|wait|enough|quiet|shut up|cancel|ruko|bas|chup)\b\W*$", re.I
+    r"^\W*(stop|wait|enough|quiet|shut up|cancel|ruko|bas|chup|para|basta|silencio|cállate|detente|espera)\b\W*$",
+    re.I,
 )
 # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
 _ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|alltron|all tron|ul tron|ultra on|ultraon|old ron|ultrón)"
@@ -748,10 +749,18 @@ class Ears:
         from faster_whisper import WhisperModel
 
         # No ready-made offline "Ultron" detector exists, so a tiny Whisper model checks the
-        # first moment of every burst of speech (~0.3 s on an idle CPU), then base.en hears the rest.
-        wake = WhisperModel("tiny.en", device="cpu", compute_type="int8", cpu_threads=2)
+        # first moment of every burst of speech (~0.3 s on an idle CPU), then the STT model
+        # hears the rest. Non-English languages need the multilingual models (not .en).
+        lang = _stt_language()
+        wake_name = os.environ.get("ULTRON_WAKE_MODEL") or (
+            "tiny.en" if lang == "en" else "tiny"
+        )
+        stt_name = os.environ.get("ULTRON_DESKTOP_STT") or (
+            "base.en" if lang == "en" else "base"
+        )
+        wake = WhisperModel(wake_name, device="cpu", compute_type="int8", cpu_threads=2)
         stt = WhisperModel(
-            os.environ.get("ULTRON_DESKTOP_STT", "base.en"),
+            stt_name,
             device="cpu",
             compute_type="int8",
         )
@@ -761,9 +770,9 @@ class Ears:
     def burst_text(wake, audio: np.ndarray) -> str:
         segs, _ = wake.transcribe(
             audio,
-            language="en",
+            language=_stt_language(),
             beam_size=1,
-            hotwords="Ultron",
+            hotwords=os.environ.get("ULTRON_STT_HOTWORDS", "").strip() or "Ultron",
             without_timestamps=True,
         )
         heard = " ".join(seg.text for seg in segs)
@@ -907,7 +916,7 @@ class Ears:
             language=_stt_language(),
             beam_size=5,
             vad_filter=True,
-            initial_prompt=_STT_HINTS,
+            initial_prompt=os.environ.get("ULTRON_STT_PROMPT", "").strip() or _STT_HINTS,
             hotwords=os.environ.get("ULTRON_STT_HOTWORDS", "").strip() or None,
         )
         text = " ".join(seg.text for seg in segs).strip()

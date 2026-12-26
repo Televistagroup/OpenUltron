@@ -1,0 +1,25 @@
+{
+  "code": "es",
+  "name": "Spanish",
+  "script": "[\\u00c0-\\u024f]",
+  "tts_voice": "es-CO-SalomeNeural",
+  "yes": "sí|si|claro|vale|ok(ay)?|de acuerdo|adelante|hazlo( ya)?|confirmo|confirma(?:lo)?|envía(?:lo)?|mánda(?:lo)?|dale|por supuesto|correcto",
+  "yes_and": "sí|claro|vale|ok(ay)?|de acuerdo|adelante",
+  "no": "no|nop|cancel(?:a|ar|alo)?|detente|ni hablar",
+  "remember": "recuerda|acuérdate|ten presente|anota(?: que| esto)?|no olvides",
+  "forget": "olvida|olvídalo|borra|elimina",
+  "remind": "recuérdame|recordatorio|alarma|avísame|notifícame|despiértame",
+  "latin_words": [
+    "hola", "gracias", "por", "favor", "qué", "que", "cómo", "como", "dónde", "donde",
+    "cuándo", "cuando", "quién", "quien", "sí", "no", "bueno", "buenos", "días", "tardes",
+    "noches", "quiero", "puedes", "puedo", "necesito", "haz", "hazme", "dime", "muéstrame",
+    "abre", "cierra", "busca", "pon", "quita", "sube", "baja", "volumen", "hora", "tiempo",
+    "clima", "mañana", "hoy", "ayer", "ahora", "luego", "correo", "mensaje", "llama", "recuerda",
+    "olvida", "recordatorio", "alarma", "avísame", "para", "con", "sin", "una", "uno", "unos",
+    "las", "los", "del", "esta", "este", "esto", "eso", "aquí", "ahí", "todo", "nada", "bien",
+    "mal", "más", "menos", "muy", "también", "pero", "porque", "cuando", "si", "de", "en", "a",
+    "y", "o", "el", "la", "es", "son", "está", "están", "tengo", "tienes", "hacer", "decir",
+    "ultron"
+  ],
+  "checked_by": "traducido por el agente infra-ops (Hermes) el 26-dic-2026; revisión de un hablante nativo (Juan) pendiente"
+}
